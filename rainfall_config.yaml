@@ -1,0 +1,44 @@
+project:
+  name: Smart Localized Rainfall Intensity and Agricultural Risk Prediction System
+  type: Rainfall Time-Series Regression and Risk Classification
+  version: '1.0'
+dataset:
+  path: C:\Users\sagni\Downloads\Smart Localized Rainfall Intensity\rainfall_0.csv
+  rows: 62
+  columns: 46
+  rainfall_days: 42
+training:
+  train_ratio: 0.8
+  test_ratio: 0.2
+  random_seed: 42
+  lag_days: 7
+  split_type: temporal
+random_forest:
+  n_estimators: 300
+  max_depth: 12
+  random_state: 42
+ann:
+  hidden_layers:
+  - 128
+  - 64
+  - 32
+  - 16
+  dropout:
+  - 0.2
+  - 0.15
+  optimizer: Adam
+  learning_rate: 0.001
+  epochs: 250
+  batch_size: 32
+  early_stopping_patience: 25
+rainfall_classes:
+  no_rain: 0 mm
+  light: 0.1 - 15.5 mm
+  moderate: 15.6 - 64.4 mm
+  heavy: 64.5 - 115.5 mm
+  very_heavy: 115.6 mm and above
+output_files:
+  h5_model: rainfall_model.h5
+  pkl_model: rainfall_model.pkl
+  yaml_config: rainfall_config.yaml
+  json_metadata: rainfall_metadata.json
